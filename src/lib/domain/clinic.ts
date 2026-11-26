@@ -5,6 +5,12 @@ import { DEFAULT_TREATMENT_ITEM_META, type TreatmentItemMeta } from "./treatment
  * clinic_setting 테이블(1행)에 저장되는 값의 형태다.
  */
 
+/** 캘린더 열(체어·상담실)은 최대 40개 — 서버 검증과 [편집] → 체어·열이 함께 쓴다 (F-15) */
+export const MAX_CHAIRS = 40;
+
+/** 열 코드 규칙: 영문·숫자·한글·_- 1~10자. 예약에 저장되므로 저장한 뒤에는 바꾸지 않는다 */
+export const CHAIR_CODE_PATTERN = /^[A-Za-z0-9가-힣_-]{1,10}$/;
+
 /** 예약을 넣을 수 있는 자리. 캘린더의 열이 된다. */
 export type Chair = {
   /** 예약에 저장되는 코드 (예: "C1"). 한 번 쓰기 시작하면 바꾸지 않는다. */

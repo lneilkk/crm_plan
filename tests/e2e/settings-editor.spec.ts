@@ -88,3 +88,44 @@ test("빠진 단가를 채우면 적용 건수를 확인받고, 확인하면 단
   expect(after.treatmentItemMeta["보철"].price).toBe(original);
   await admin.dispose();
 });
+
+// F-15 열 추가: 새 열은 코드·이름이 자동으로 채워져 바로 저장된다. 오류는 그 줄에만. 끝에서 원래대로 되돌린다.
+test("[체어·열]에서 진료 체어를 추가하면 코드·이름이 자동으로 채워지고 바로 저장되어 캘린더 열로 보인다", async ({ page }) => {
+  await login(page, "admin");
+  await page.goto("/calendar");
+  await page.getByRole("group", { name: "화면" }).getByRole("button", { name: "편집" }).click();
+  await page.getByRole("navigation", { name: "편집 메뉴" }).getByRole("button", { name: "체어·열" }).click();
+  const rows = page.getByRole("row", { name: /^열 \d+$/ });
+  const before = await rows.count();
+  await expect(page.getByText(`열 ${before}개 (최대 40개)`)).toBeVisible();
+
+  await page.getByRole("button", { name: "+ 진료 체어 추가" }).click();
+  const n = before + 1;
+  const code = await page.getByLabel(`열 ${n} 코드`).inputValue();
+  expect(code).toMatch(/^C\d+$/);
+  await expect(page.getByLabel(`열 ${n} 이름`)).toHaveValue(`체어 ${code.slice(1)}`);
+  await expect(page.getByRole("button", { name: "체어·열 저장" })).toBeEnabled(); // 바로 저장 가능
+
+  // 이름을 지우면 그 줄만 빨갛게, 저장이 꺼진다
+  await page.getByLabel(`열 ${n} 이름`).fill("");
+  await expect(page.getByRole("row", { name: `열 ${n}` })).toContainText("이름을 넣으세요");
+  await expect(page.getByRole("button", { name: "체어·열 저장" })).toBeDisabled();
+  await page.getByLabel(`열 ${n} 이름`).fill("수술실 A");
+  // 종류를 상담실로 바꾸면 자동 코드는 R로(이름을 직접 고친 뒤라 이름은 그대로)
+  await page.getByLabel(`열 ${n} 종류`).selectOption("CONSULT_ROOM");
+  await expect(page.getByLabel(`열 ${n} 코드`)).toHaveValue(code);
+  await page.getByLabel(`열 ${n} 종류`).selectOption("CHAIR");
+
+  await page.getByRole("button", { name: "체어·열 저장" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "체어·열을 저장했습니다." })).toBeVisible();
+  await page.getByRole("group", { name: "화면" }).getByRole("button", { name: "캘린더" }).click();
+  await expect(page.getByText("수술실 A").first()).toBeVisible();
+
+  // 되돌리기
+  await page.getByRole("group", { name: "화면" }).getByRole("button", { name: "편집" }).click();
+  await page.getByRole("navigation", { name: "편집 메뉴" }).getByRole("button", { name: "체어·열" }).click();
+  await page.getByRole("button", { name: "수술실 A 빼기" }).click();
+  await page.getByRole("button", { name: "체어·열 저장" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "체어·열을 저장했습니다." })).toBeVisible();
+  await expect(rows).toHaveCount(before);
+});
