@@ -21,10 +21,10 @@ export function OrderButtons({
 }) {
   return (
     <>
-      <Button variant="ghost" className={className} aria-label={`${name} 위로`} disabled={index === 0} onClick={() => onMove(index, -1)}>
+      <Button variant="ghost" className={cn("px-2", className)} aria-label={`${name} 위로`} disabled={index === 0} onClick={() => onMove(index, -1)}>
         ▲
       </Button>
-      <Button variant="ghost" className={className} aria-label={`${name} 아래로`} disabled={index === count - 1} onClick={() => onMove(index, 1)}>
+      <Button variant="ghost" className={cn("px-2", className)} aria-label={`${name} 아래로`} disabled={index === count - 1} onClick={() => onMove(index, 1)}>
         ▼
       </Button>
     </>
@@ -34,7 +34,7 @@ export function OrderButtons({
 /** 줄 지우기 버튼 (저장해야 반영된다) */
 export function RemoveButton({ name, onRemove, text = "삭제", className }: { name: string; onRemove: () => void; text?: string; className?: string }) {
   return (
-    <Button variant="ghost" className={cn(className, "text-red-700")} aria-label={`${name} ${text}`} onClick={onRemove}>
+    <Button variant="ghost" className={cn("px-2", className, "text-red-700")} aria-label={`${name} ${text}`} onClick={onRemove}>
       {text}
     </Button>
   );

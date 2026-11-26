@@ -229,7 +229,7 @@ function Calendar({
         <Input
           type="date"
           aria-label="날짜 선택"
-          className="w-auto!" // 입력칸 기본값(w-full)보다 우선 — 도구줄 한 줄에 들어가게
+          className="w-auto"
           value={date}
           onChange={(e) => {
             if (isValidDateKey(e.target.value)) setDate(e.target.value);

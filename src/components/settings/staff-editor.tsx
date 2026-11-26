@@ -88,12 +88,12 @@ export function StaffEditor({ onSaved }: { onSaved: (message: string) => void })
           if (canCreate) create.mutate();
         }}
       >
-        <Input aria-label="새 직원 이름" placeholder="이름" className={`${C} w-28!`} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <Input aria-label="새 직원 아이디" placeholder="아이디(영문)" autoCapitalize="none" className={`${C} w-32!`} value={form.loginId} onChange={(e) => setForm({ ...form, loginId: e.target.value })} />
-        <Select aria-label="새 직원 역할" className={`${C} w-auto!`} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}>
+        <Input aria-label="새 직원 이름" placeholder="이름" className={`${C} w-28`} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <Input aria-label="새 직원 아이디" placeholder="아이디(영문)" autoCapitalize="none" className={`${C} w-32`} value={form.loginId} onChange={(e) => setForm({ ...form, loginId: e.target.value })} />
+        <Select aria-label="새 직원 역할" className={`${C} w-auto`} value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}>
           {STAFF_ROLES.map((r) => <option key={r} value={r}>{STAFF_ROLE_LABEL[r]}</option>)}
         </Select>
-        <Input aria-label="새 직원 첫 비밀번호" type="password" autoComplete="off" placeholder="첫 비밀번호" className={`${C} w-40!`} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <Input aria-label="새 직원 첫 비밀번호" type="password" autoComplete="off" placeholder="첫 비밀번호" className={`${C} w-40`} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         <Button type="submit" className={C} disabled={!canCreate || create.isPending}>+ 직원 추가</Button>
         <span className="w-full text-xs text-slate-500">{pwRules.length > 0 ? `비밀번호 규칙: ${PASSWORD_RULE_SUMMARY}` : "첫 로그인 후 본인이 [비밀번호 변경]으로 바꾸게 하세요."}</span>
       </form>
@@ -154,10 +154,10 @@ function StaffRow({
   return (
     <>
       <tr className={`border-t border-slate-100 ${account.isActive ? "" : "text-slate-400"}`} aria-label={`직원 ${account.loginId}`}>
-        <td className="py-1 pr-2"><Input aria-label={`${account.loginId} 이름`} className={`${C} w-28!`} value={name} onChange={(e) => setName(e.target.value)} /></td>
+        <td className="py-1 pr-2"><Input aria-label={`${account.loginId} 이름`} className={`${C} w-28`} value={name} onChange={(e) => setName(e.target.value)} /></td>
         <td className="pr-2 font-mono">{account.loginId}</td>
         <td className="pr-2">
-          <Select aria-label={`${account.loginId} 역할`} className={`${C} w-auto!`} value={role} disabled={isSelf} title={isSelf ? "자기 계정의 직무는 바꿀 수 없습니다" : undefined} onChange={(e) => setRole(e.target.value as StaffRole)}>
+          <Select aria-label={`${account.loginId} 역할`} className={`${C} w-auto`} value={role} disabled={isSelf} title={isSelf ? "자기 계정의 직무는 바꿀 수 없습니다" : undefined} onChange={(e) => setRole(e.target.value as StaffRole)}>
             {STAFF_ROLES.map((r) => <option key={r} value={r}>{STAFF_ROLE_LABEL[r]}</option>)}
           </Select>
         </td>

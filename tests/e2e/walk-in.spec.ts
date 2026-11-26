@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { maskName } from "@/lib/masking";
-import { apiAs, chairCodes, expectClinicOpenToday, fakeName, fakePhone, hasRoomInDay, isOccupied, login, nowSlot, summaryCount, todayAppointments } from "./support";
+import { apiAs, boardRow, chairCodes, expectClinicOpenToday, fakeName, fakePhone, hasRoomInDay, isOccupied, login, nowSlot, summaryCount, todayAppointments } from "./support";
 
 /**
  * T5-5 — 워크인 등록: 예약 없이 온 고객을 신규 등록해 바로 내원 처리. 보드에 '워크인' 채널·내원으로 보인다.
@@ -33,12 +33,15 @@ test.describe("워크인 등록", () => {
     if (await duplicate.isVisible()) await duplicate.click();
     await dialog.getByLabel("체어").selectOption(chair!);
     await dialog.getByLabel("예약 항목").selectOption("정기검진");
+    // 가린 이름은 다른 고객과 겹칠 수 있어 서버 응답의 예약 id로 줄을 찾는다
+    const created = page.waitForResponse((r) => r.url().endsWith("/api/board/walk-in") && r.request().method() === "POST");
     await dialog.getByRole("button", { name: "내원 처리" }).click();
+    const appointmentId = ((await (await created).json()) as { appointment: { id: string } }).appointment.id;
     await expect(page.getByRole("status").filter({ hasText: "워크인 내원 처리했습니다." })).toBeVisible();
     await expect(dialog).toHaveCount(0);
 
-    const row = page.locator('[data-testid="board-row"]').filter({ hasText: maskName(name) });
-    await expect(row).toHaveCount(1);
+    const row = boardRow(page, appointmentId);
+    await expect(row).toContainText(maskName(name));
     await expect(row).toContainText("워크인");
     await expect(row).toHaveAttribute("aria-label", / 내원$/);
     await expect.poll(() => summaryCount(page, "내원")).toBe(arrivedBefore + 1);

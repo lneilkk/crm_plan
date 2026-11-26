@@ -69,7 +69,8 @@ export function SettingsEditor({
         ))}
       </nav>
       {/* 편집 화면은 관리자 PC용이라 입력칸·버튼을 낮게(촘촘하게) 보인다 */}
-      <div className="min-w-0 flex-1 text-sm [&_button]:min-h-9 [&_input]:min-h-9 [&_input]:py-1 [&_select]:min-h-9 [&_select]:py-1 [&_li]:gap-1.5">
+      {/* 너비를 6xl까지로 — 넓은 화면에서 오른쪽이 텅 비지 않게 (F-16) */}
+      <div className="min-w-0 max-w-6xl flex-1 text-sm [&_button]:min-h-9 [&_label]:min-h-9 [&_input]:min-h-9 [&_input]:py-1 [&_select]:min-h-9 [&_select]:py-1 [&_li]:gap-1.5">
         {section === "items" && <TreatmentItemsEditor key={JSON.stringify(settings.treatmentItemMeta)} settings={settings} onSaved={onSaved} />}
         {(section === "labels" || section === "statuses") &&
           (styleReady ? <CalendarStyleEditor style={style} onSaved={onSaved} section={section} /> : <Spinner showLabel />)}

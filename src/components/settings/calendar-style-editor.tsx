@@ -79,7 +79,8 @@ export function CalendarStyleEditor({
           예약에 여러 개를 붙일 수 있습니다. 여러 개가 붙으면 <strong>이 목록에서 위에 있는 라벨</strong>의 색으로 칠합니다.
           금액 라벨을 맨 위에 두면 금액마다 다른 색으로 보입니다. 환자 이름·전화번호·진료 내용은 라벨 이름에 쓰지 마세요.
         </p>
-        <ol className="flex flex-col gap-2">
+        {/* 라벨이 많아 넓은 화면에서는 두 줄로 (F-16) */}
+        <ol className="grid gap-x-6 gap-y-2 2xl:grid-cols-2">
           {labels.map((label, index) => (
             <li key={label.key} className="flex flex-wrap items-center gap-2" aria-label={`라벨 ${index + 1}: ${label.name || "(이름 없음)"}`}>
               <span className="w-6 text-right text-sm tabular-nums text-slate-500">{index + 1}</span>
@@ -206,13 +207,13 @@ function ColorInput({ label, value, onChange }: { label: string; value: string; 
       <input
         type="color"
         aria-label={label}
-        className="h-11 w-12 cursor-pointer rounded border border-slate-300 bg-white p-1"
+        className="h-9 w-10 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
         value={isHexColor(value) ? value.toLowerCase() : "#000000"}
         onChange={(e) => onChange(e.target.value.toUpperCase())}
       />
       <Input
         aria-label={`${label} 코드`}
-        className="w-28 font-mono"
+        className="w-24 font-mono"
         maxLength={7}
         value={value}
         onChange={(e) => onChange(e.target.value.trim().toUpperCase())}

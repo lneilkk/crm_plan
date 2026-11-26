@@ -104,7 +104,7 @@ export function TreatmentItemsEditor({ settings, onSaved }: { settings: ClinicSe
             <input
               type="color"
               aria-label={`${item.name || "새 항목"} 칸 색`}
-              className="h-11 w-12 cursor-pointer rounded border border-slate-300 bg-white p-1"
+              className="h-9 w-10 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
               value={isHexColor(item.color) ? item.color.toLowerCase() : "#e0e0e0"}
               onChange={(e) => update(item.key, { color: e.target.value.toUpperCase() })}
             />
