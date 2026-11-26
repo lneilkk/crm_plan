@@ -10,6 +10,7 @@ import { ChairsEditor } from "./chairs-editor";
 import { ClinicRulesEditor } from "./clinic-rules-editor";
 import { ConsultOutcomesEditor } from "./consult-outcomes-editor";
 import { DepartmentHomesEditor } from "./department-homes-editor";
+import { CalendarSummaryEditor } from "./calendar-summary-editor";
 import { StaffEditor } from "./staff-editor";
 import { PermissionMatrixEditor } from "./permission-matrix-editor";
 import { useAccess } from "@/components/auth/access";
@@ -25,6 +26,7 @@ const SECTIONS = [
   { key: "consult", label: "상담 결과", area: "calendar.settings" },
   { key: "rules", label: "진료시간·기준", area: "calendar.settings" },
   { key: "homes", label: "부서별 첫 화면", area: "calendar.settings" },
+  { key: "summary", label: "캘린더 요약", area: "calendar.settings" },
   { key: "staff", label: "직원", area: "settings.staff" },
   { key: "permissions", label: "권한", area: "settings.permissions" },
   { key: "import", label: "가져오기", area: "settings.import" },
@@ -80,6 +82,7 @@ export function SettingsEditor({
         {section === "staff" && <StaffEditor onSaved={onSaved} />}
         {section === "permissions" && <PermissionMatrixEditor onSaved={onSaved} />}
         {section === "homes" && <DepartmentHomesEditor onSaved={onSaved} />}
+        {section === "summary" && <CalendarSummaryEditor onSaved={onSaved} />}
         {section === "import" && <ImportScreen />}
       </div>
     </div>

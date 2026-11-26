@@ -42,6 +42,7 @@ import { SettingsEditor } from "@/components/settings/settings-editor";
 import { DayView, type MoveTarget } from "./day-view";
 import { APPOINTMENTS_QUERY_KEY, type CalendarAppointment, type DoctorOption } from "./types";
 import { ViewSettings } from "./view-settings";
+import { CALENDAR_SUMMARY_QUERY_KEY, TodaySummary } from "./today-summary";
 import { WeekView } from "./week-view";
 import { allowsArea } from "@/lib/auth/screen-registry";
 import { useClinicSettings, useMe, useStaffOptions } from "@/components/shared/queries";
@@ -146,7 +147,11 @@ function Calendar({
     staleTime: 0,
   });
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: APPOINTMENTS_QUERY_KEY });
+  const refresh = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: APPOINTMENTS_QUERY_KEY }),
+      queryClient.invalidateQueries({ queryKey: CALENDAR_SUMMARY_QUERY_KEY }),
+    ]);
   const notify = (message: string, tone: ToastTone) => setToast({ id: Date.now(), message, tone });
 
   const move = useMutation({
@@ -251,6 +256,9 @@ function Calendar({
         </div>
       </div>
 
+      {/* 캘린더 옆 오늘 요약 (F-17) — 넓은 화면에서는 오른쪽, 좁으면 위 */}
+      <div className="flex flex-col-reverse gap-3 lg:flex-row lg:items-start">
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
       <CalendarLegend style={paintStyle} />
 
       {appointments.isError && !appointments.data ? (
@@ -292,6 +300,9 @@ function Calendar({
           onMove={(appointment, target) => move.mutate({ appointment, target })}
         />
       )}
+      </div>
+      <TodaySummary />
+      </div>
 
       </>
       )}

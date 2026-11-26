@@ -132,6 +132,8 @@ const EXPECTED_COLUMNS: Record<string, string[]> = {
     "consult_outcomes",
     // 확장 계획 S-4: 부서별 첫 화면
     "department_homes",
+    // F-17(피드백): 예약 캘린더 옆 오늘 요약의 항목·순서
+    "calendar_summary",
     "updated_by_id",
     "updated_at",
   ],

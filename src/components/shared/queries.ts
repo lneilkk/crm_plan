@@ -27,7 +27,7 @@ export const SETTINGS_QUERY_KEY = ["settings"] as const;
 
 /** 병원 설정(체어·예약 항목·진료시간·부서별 첫 화면 등) — GET /api/settings */
 export function useClinicSettings() {
-  return useQuery({ queryKey: SETTINGS_QUERY_KEY, queryFn: () => apiFetch<ClinicSettings & { departmentHomes?: Record<string, unknown> }>("/api/settings"), staleTime: SHARED_STALE_MS });
+  return useQuery({ queryKey: SETTINGS_QUERY_KEY, queryFn: () => apiFetch<ClinicSettings & { departmentHomes?: Record<string, unknown>; calendarSummary?: unknown }>("/api/settings"), staleTime: SHARED_STALE_MS });
 }
 
 /** 드롭다운용 직원 목록(재직 중) */
