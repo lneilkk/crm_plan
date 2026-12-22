@@ -8,6 +8,8 @@ Task 정의와 완료 기준은 [Task.md](Task.md), 기획 기준은 [Proposal.m
 - 🔄 진행중 — 작업 중이거나, 구현은 끝났지만 확인하지 못한 완료 기준이 남음 (남은 것은 검증 메모에 적음)
 - ⬜ 미완 — 시작 전
 
+> **2026-12-23 개발 중단:** AWS 시험 서버와 돈이 나가는 자원을 지웠다. 다시 시작하는 방법은 [RESTART.md](RESTART.md). 진행 현황은 아래 그대로다(남은 R2: T5-6·T6-3·T7-3, 시험 서버에 올리지 않은 것: T4-3·T5-4·T5-5·F-15~F-17).
+
 **현황** (2026-11-26 기준): R1 20개 중 완료 20 · 진행중 0 · 미완 0 / Task 전체 53개 중 완료 27 / 피드백 18개 중 완료 17 / 구조 정리 S 8개 중 완료 8
 
 ## R1. 프로토타입 (가짜 데이터만) — 이번 진행 범위
@@ -131,7 +133,7 @@ S Task가 끝날 때까지 새 기능은 멈추고, 새 피드백은 FEEDBACK.md
 
 ## R3. 보안 게이트 (가짜 데이터만)
 
-> **R3 시작 전 필수:** 시험 서버의 확인 전용 계정(직무별, 2026-11-13 결정)을 모두 삭제(비활성화)하고, `.secrets/`의 그 계정 비밀번호 파일과 `.secrets/proto-front1-admin-password`(front1·admin 비밀번호, 2026-11-16 전달)를 지운다. 2026-11-16에 만든 확인 전용 간호 계정 `check-nurse`도 삭제(비활성화)하고 `.secrets/proto-check-nurse-password`를 지운다. 시드 시험 계정(admin·front1·counselor1·doctor1·doctor2·nurse1)도 R3 운영 환경에는 만들지 않는다(`FAKE_DATA_ALLOWED` 없음).
+> **R3 시작 전 필수:** 시험 서버의 확인 전용 계정(직무별, 2026-11-13 결정)을 모두 삭제(비활성화)하고, `.secrets/`의 그 계정 비밀번호 파일과 `.secrets/proto-front1-admin-password`(front1·admin 비밀번호, 2026-11-16 전달)를 지운다. 2026-11-16에 만든 확인 전용 간호 계정 `check-nurse`도 삭제(비활성화)하고 `.secrets/proto-check-nurse-password`를 지운다. 시드 시험 계정(admin·front1·counselor1·doctor1·doctor2·nurse1)도 R3 운영 환경에는 만들지 않는다(`FAKE_DATA_ALLOWED` 없음). → 2026-12-23 시험 서버를 지우면서 확인 전용 계정(check-nurse)·front1·admin 계정이 서버와 함께 사라졌고, `.secrets/`의 비밀번호 파일 3개도 지웠다. 시험 서버를 다시 만들어 확인 전용 계정을 새로 만들면 그 계정도 R3 전에 지운다.
 
 | 상태 | ID | Task | 검증 메모 |
 | --- | --- | --- | --- |
